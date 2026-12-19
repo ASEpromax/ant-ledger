@@ -1,0 +1,16 @@
+{
+  "name": "ant-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "蚁巢工坊记账 - 电脑/手机独立 APK 双端 AI 记账软件",
+  "scripts": {
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C65529" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>蚁巢工坊记账</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <img src="icon.svg" alt="蚁巢记账" class="brand-logo" />
+        <div class="brand-text">
+          <strong id="brandName">蚁巢工坊记账</strong>
+          <span>原料采购 · 售出分析 · AI 顾问</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>经营看板</span>
+        </button>
+        <button class="nav-item" data-view="scan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/><path d="M7 12h1.5M15.5 12H17"/></svg>
+          <span>拍图记账</span>
+          <span class="nav-pill" id="queueBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="ledger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <span>账本流水</span>
+        </button>
+        <button class="nav-item" data-view="advisor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>AI 顾问</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.2.64.8 1.07 1.48 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>API 与设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-pill" id="sidebarApiStatus">
+          <span class="dot"></span>
+          <span class="api-pill-text">检查配置中...</span>
+        </div>
+        <button class="btn-qr-launch" id="openQrBtnDesktop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>
+          <span>手机扫码访问</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="icon.svg" alt="" class="brand-logo-sm" />
+          <strong id="mobileTitle">经营看板</strong>
+        </div>
+        <div class="mobile-header-actions">
+          <button class="icon-btn" id="openQrBtnMobile" title="手机扫码连接" aria-label="手机扫码连接">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>
+          </button>
+          <button class="icon-btn" id="mobileSettingsBtn" title="设置" aria-label="设置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.2.64.8 1.07 1.48 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="page-head">
+            <div>
+              <h1>经营分析看板</h1>
+              <p class="subtitle">一眼看清原材料投入、蚁巢营收、真实毛利与设备回本进度</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-primary" data-goto="scan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                <span>拍图记一笔</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-strip">
+            <div class="preset-pills" id="dashPresets">
+              <button class="pill active" data-preset="30d">近30天</button>
+              <button class="pill" data-preset="month">本月</button>
+              <button class="pill" data-preset="quarter">本季</button>
+              <button class="pill" data-preset="year">今年</button>
+              <button class="pill" data-preset="all">全部</button>
+            </div>
+            <div class="date-inputs">
+              <input type="date" id="dashStart" aria-label="开始日期" />
+              <span>至</span>
+              <input type="date" id="dashEnd" aria-label="结束日期" />
+            </div>
+          </div>
+
+          <!-- Empty State Onboarding -->
+          <div class="empty-hero card" id="dashEmpty" hidden>
+            <div class="empty-hero-inner">
+              <img src="icon.svg" alt="" class="empty-icon" />
+              <h2>还没有账目记录，开始第一笔吧</h2>
+              <p>直接上传淘宝 / 1688 / 拼多多原料订单截图，或闲鱼 / 微信卖出收款图，本地 OCR + DeepSeek 会自动帮你读出价格、运费和分类。</p>
+              <div class="empty-actions">
+                <button class="btn btn-primary" data-goto="scan">上传首张订单截图</button>
+                <button class="btn btn-secondary" id="seedDemoBtn">加载 15 条蚁巢示例数据体验</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dashBody">
+            <div class="kpi-grid" id="kpiGrid"></div>
+
+            <div class="card payback-card" id="paybackCard" hidden></div>
+
+            <div class="charts-grid">
+              <article class="card chart-card chart-wide">
+                <div class="card-head">
+                  <div>
+                    <h3>收支与经营净利趋势</h3>
+                    <span class="card-sub" id="trendSubtitle">按日统计</span>
+                  </div>
+                  <div class="legend-inline">
+                    <span class="lg"><i class="sw sw-inc"></i>收入</span>
+                    <span class="lg"><i class="sw sw-exp"></i>经营支出</span>
+                    <span class="lg"><i class="sw sw-cum"></i>累计净利</span>
+                  </div>
+                </div>
+                <div class="chart-host" id="trendChart"></div>
+              </article>
+
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3>支出结构拆解</h3>
+                    <span class="card-sub">钱主要花在原料、快递还是设备？</span>
+                  </div>
+                </div>
+                <div class="chart-host" id="expenseDonut"></div>
+              </article>
+
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3>蚁巢款式销量与营收排行</h3>
+                    <span class="card-sub">识别你的高单价主力款</span>
+                  </div>
+                </div>
+                <div class="chart-host" id="modelChart"></div>
+              </article>
+
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3>渠道 & 原材料分布</h3>
+                    <span class="card-sub" id="mixChartSub">销售渠道营收占比</span>
+                  </div>
+                  <div class="mini-tabs" id="mixChartTabs">
+                    <button class="mini-tab active" data-mix="sales_channel">销售渠道</button>
+                    <button class="mini-tab" data-mix="material">原材料</button>
+                    <button class="mini-tab" data-mix="buy_channel">采购渠道</button>
+                  </div>
+                </div>
+                <div class="chart-host" id="mixChart"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SCAN / QUICK ENTRY -->
+        <section class="view" id="view-scan">
+          <div class="page-head">
+            <div>
+              <h1>拍图记账与智能识价</h1>
+              <p class="subtitle">传照片 / 手机相册截图 / 电脑 Ctrl+V 粘贴截图，自动提取价格、运费与明细</p>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="scanModeTabs">
+            <button class="mode-tab active" data-mode="photo">拍图 / 传截图</button>
+            <button class="mode-tab" data-mode="text">粘贴文字识账</button>
+            <button class="mode-tab" data-mode="manual">手动快记</button>
+          </div>
+
+          <!-- Sub-panel A: Photo Upload -->
+          <div class="scan-panel active" id="panel-photo">
+            <div class="card upload-card">
+              <div class="hint-row">
+                <span class="hint-label">这批图属于：</span>
+                <div class="preset-pills" id="hintDirectionPills">
+                  <button class="pill active" data-hint="auto">AI 自动判断</button>
+                  <button class="pill" data-hint="expense">原料 / 成本支出</button>
+                  <button class="pill" data-hint="income">蚁巢卖出收入</button>
+                </div>
+              </div>
+
+              <label class="dropzone" id="dropzone" for="photoInput">
+                <input id="photoInput" type="file" accept="image/*" multiple hidden />
+                <div class="dropzone-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="dropzone-title">点击拍照 / 选相册截图，或拖拽 / Ctrl+V 粘贴到这里</div>
+                <div class="dropzone-sub">支持淘宝、1688、拼多多、闲鱼、微信/支付宝转账及快递单，支持一次批量上传多张</div>
+              </label>
+            </div>
+
+            <div class="queue-header" id="queueHeader" hidden>
+              <div>
+                <h3>待核对入账队列 (<span id="queueCount">0</span>)</h3>
+                <p class="subtitle">核对 AI 读出的金额与分类，点击确认即可入账并留存原图</p>
+              </div>
+              <div class="queue-actions">
+                <button class="btn btn-secondary btn-sm" id="clearQueueBtn">清空队列</button>
+                <button class="btn btn-primary btn-sm" id="saveAllQueueBtn">全部一键入账</button>
+              </div>
+            </div>
+
+            <div class="draft-list" id="draftList"></div>
+          </div>
+
+          <!-- Sub-panel B: Text Parse -->
+          <div class="scan-panel" id="panel-text">
+            <div class="card form-card">
+              <div class="hint-row">
+                <span class="hint-label">收支方向：</span>
+                <div class="preset-pills" id="textHintPills">
+                  <button class="pill active" data-hint="auto">AI 自动判断</button>
+                  <button class="pill" data-hint="expense">采购支出</button>
+                  <button class="pill" data-hint="income">售出收入</button>
+                </div>
+              </div>
+              <textarea id="textParseInput" rows="4" placeholder="例如：今天闲鱼卖出2个迷你石膏巢，每个58元包邮，中通运费花了7元；或者直接粘贴微信聊天/订单复制的文字..."></textarea>
+              <div class="form-footer">
+                <button class="btn btn-primary" id="parseTextBtn">DeepSeek 智能解析</button>
+              </div>
+            </div>
+            <div id="textDraftHost"></div>
+          </div>
+
+          <!-- Sub-panel C: Manual Quick Entry -->
+          <div class="scan-panel" id="panel-manual">
+            <div class="card form-card" id="manualFormHost"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: LEDGER -->
+        <section class="view" id="view-ledger">
+          <div class="page-head">
+            <div>
+              <h1>账本流水明细</h1>
+              <p class="subtitle" id="ledgerMeta">共 0 条记录</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-secondary" id="exportCsvBtn">导出 Excel (CSV)</button>
+              <button class="btn btn-primary" data-goto="scan">记一笔</button>
+            </div>
+          </div>
+
+          <div class="card ledger-filter-bar">
+            <input type="search" id="ledgerSearch" placeholder="搜索品名、蚁巢款式、原料、备注..." />
+            <select id="ledgerDir">
+              <option value="">全部收支</option>
+              <option value="income">仅看收入</option>
+              <option value="expense">仅看支出</option>
+            </select>
+            <select id="ledgerCat">
+              <option value="">全部分类</option>
+            </select>
+            <select id="ledgerChannel">
+              <option value="">全部渠道</option>
+            </select>
+            <input type="date" id="ledgerStart" aria-label="起始日期" />
+            <input type="date" id="ledgerEnd" aria-label="截止日期" />
+          </div>
+
+          <div class="ledger-list" id="ledgerList"></div>
+        </section>
+
+        <!-- VIEW 4: AI ADVISOR -->
+        <section class="view" id="view-advisor">
+          <div class="advisor-layout">
+            <aside class="advisor-sidebar card">
+              <div class="advisor-sb-head">
+                <strong>对话记录</strong>
+                <button class="btn btn-primary btn-xs" id="newChatBtn">+ 新对话</button>
+              </div>
+              <div class="session-list" id="sessionList"></div>
+            </aside>
+
+            <div class="advisor-main card">
+              <div class="advisor-top">
+                <div>
+                  <h2>DeepSeek 蚁巢经营顾问</h2>
+                  <p class="subtitle">自动结合你的真实账目数据回答问题并给出可执行建议</p>
+                </div>
+                <div class="advisor-controls">
+                  <select id="mobileSessionSelect" class="mobile-only" aria-label="切换历史对话"></select>
+                  <select id="advisorRange" aria-label="分析数据范围">
+                    <option value="30d">参考近 30 天数据</option>
+                    <option value="month">参考本月数据</option>
+                    <option value="quarter">参考本季度数据</option>
+                    <option value="all" selected>参考全部历史数据</option>
+                  </select>
+                  <button class="btn btn-secondary btn-xs mobile-only" id="mobileNewChatBtn">新对话</button>
+                </div>
+              </div>
+
+              <div class="chat-scroll" id="chatMessages"></div>
+
+              <div class="quick-prompts" id="quickPrompts">
+                <button class="chip-prompt" data-prompt="请结合我的账本数据，全面复盘目前的营收、毛利率、成本结构和现金流状况，指出最值得注意的 3 个问题。">全面经营复盘</button>
+                <button class="chip-prompt" data-prompt="帮我分析目前各款蚁巢的销量、均价和营收表现，哪款适合当主力款，定价上有没有优化空间？">款式与定价建议</button>
+                <button class="chip-prompt" data-prompt="请检查我的原材料采购、快递运费、包装耗材和售后损耗占比是否偏高？给出具体的降本建议。">成本与损耗诊断</button>
+                <button class="chip-prompt" data-prompt="结合我的设备/模具投入和当前盈利速度，帮我规划下个月的备料采购预算和销量回本目标。">采购与回本规划</button>
+              </div>
+
+              <form class="chat-input-bar" id="chatForm">
+                <textarea id="chatInput" rows="1" placeholder="问点具体的，比如：这款石膏巢涨价10元合适吗？运费占比高不高？"></textarea>
+                <button type="submit" class="btn btn-primary" id="chatSendBtn">发送</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="page-head">
+            <div>
+              <h1>API 与工坊设置</h1>
+              <p class="subtitle">填入你的 DeepSeek API Key，即可同时开启「高精度读图记账」与「AI 经营顾问」</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <form class="card settings-card" id="llmSettingsForm">
+              <h3>1. DeepSeek / 大模型 API 配置</h3>
+              <p class="card-sub">默认已适配 DeepSeek 官方接口，也兼容任意 OpenAI 格式中转站</p>
+
+              <div class="field">
+                <label for="setApiKey">DeepSeek API Key</label>
+                <div class="input-with-btn">
+                  <input type="password" id="setApiKey" placeholder="sk-..." autocomplete="off" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="toggleKeyBtn">显示</button>
+                </div>
+                <small id="apiKeyStatusHint">保存后仅存在你本机 SQLite 数据库中，不会上传到任何第三方服务器。</small>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="setBaseUrl">API Base URL</label>
+                  <input type="url" id="setBaseUrl" placeholder="https://api.deepseek.com" />
+                </div>
+                <div class="field">
+                  <label for="setModel">对话分析模型</label>
+                  <select id="setModel">
+                    <option value="deepseek-chat">deepseek-chat（推荐 · 速度快）</option>
+                    <option value="deepseek-reasoner">deepseek-reasoner（深度思考 R1）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>图片识价方式</label>
+                <div class="radio-cards">
+                  <label class="radio-card">
+                    <input type="radio" name="recognition_mode" value="ocr_llm" checked />
+                    <div>
+                      <strong>本地免费 OCR + DeepSeek 解析（推荐）</strong>
+                      <span>电脑本地免费识别截图文字，再由 DeepSeek 精准提取价格/运费/款式，无需额外视觉 API。</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="recognition_mode" value="vision_llm" />
+                    <div>
+                      <strong>多模态视觉大模型直读（可选）</strong>
+                      <span>如果你另有通义千问 VL / 豆包视觉 / Gemini / GPT-4o API，可直接看图识别。</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="vision-box" id="visionConfigBox" hidden>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="setVisionBaseUrl">视觉模型 Base URL</label>
+                    <input type="url" id="setVisionBaseUrl" placeholder="如 https://dashscope.aliyuncs.com/compatible-mode/v1" />
+                  </div>
+                  <div class="field">
+                    <label for="setVisionModel">视觉模型名</label>
+                    <input type="text" id="setVisionModel" placeholder="如 qwen-vl-plus / gpt-4o-mini" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="setVisionKey">视觉模型 API Key</label>
+                  <input type="password" id="setVisionKey" placeholder="留空则沿用上方主 Key" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button type="button" class="btn btn-secondary" id="testLlmBtn">测试 API 连接</button>
+                <button type="submit" class="btn btn-primary">保存 API 设置</button>
+              </div>
+              <div class="test-result" id="testLlmResult" hidden></div>
+            </form>
+
+            <form class="card settings-card" id="studioSettingsForm">
+              <h3>2. 蚁巢工坊自定义选项</h3>
+              <p class="card-sub">自定义你常卖的蚁巢款式和渠道，AI 识图和筛选时会自动优先匹配</p>
+
+              <div class="field">
+                <label for="setStudioName">工坊名称</label>
+                <input type="text" id="setStudioName" placeholder="例如：小张蚁巢工坊" />
+              </div>
+              <div class="field">
+                <label for="setModels">常用蚁巢款式（每行一个或逗号分隔）</label>
+                <textarea id="setModels" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="setMaterials">常用原材料标签</label>
+                <textarea id="setMaterials" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="setChannels">常用交易渠道</label>
+                <textarea id="setChannels" rows="2"></textarea>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary">保存工坊选项</button>
+              </div>
+
+              <hr style="border:0;border-top:1px solid var(--border);margin:6px 0" />
+              <h3>3. 数据备份与换机导入</h3>
+              <p class="card-sub">单机 APK 与电脑版之间可通过 JSON 备份文件互导账目</p>
+              <div class="form-footer" style="justify-content:flex-start;flex-wrap:wrap">
+                <button type="button" class="btn btn-secondary btn-sm" id="backupExportBtn">导出 JSON 备份</button>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+                  <span>导入 JSON 恢复</span>
+                  <input type="file" id="backupImportInput" accept=".json,application/json" hidden />
+                </label>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="移动端导航">
+      <button class="bn-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        <span>看板</span>
+      </button>
+      <button class="bn-item" data-view="ledger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+        <span>流水</span>
+      </button>
+      <button class="bn-item bn-center" data-view="scan" aria-label="拍图记账">
+        <span class="bn-fab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </span>
+        <span>拍图记</span>
+      </button>
+      <button class="bn-item" data-view="advisor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>AI 顾问</span>
+      </button>
+      <button class="bn-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.2.64.8 1.07 1.48 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- QR Modal for Mobile Connection -->
+  <div class="modal-backdrop" id="qrModal" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>手机扫码直接用</h3>
+        <button class="icon-btn" data-close-modal="qrModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="qr-body">
+        <div class="qr-svg-wrap" id="qrSvgWrap">加载中...</div>
+        <div class="qr-url-row">
+          <code id="qrUrlText">--</code>
+          <button class="btn btn-secondary btn-xs" id="copyQrUrlBtn">复制</button>
+        </div>
+        <div class="field" id="qrIpSwitchWrap" hidden>
+          <label for="qrIpSelect">切换局域网网卡 IP（如果扫码打不开可换一个）</label>
+          <select id="qrIpSelect"></select>
+        </div>
+        <ul class="qr-tips">
+          <li>手机与电脑连接<strong>同一个 Wi-Fi</strong> 后，用手机相机或微信扫一扫即可打开，数据实时同步。</li>
+          <li>在手机浏览器里点击「<strong>添加到主屏幕</strong>」，以后就能像独立 App 一样直接打开拍照记账。</li>
+          <li>若 Windows 防火墙拦截导致手机无法打开，右键以管理员身份运行项目里的 <code>开放手机访问防火墙.bat</code> 一次即可。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Transaction Modal -->
+  <div class="modal-backdrop" id="editModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>编辑账目记录</h3>
+        <button class="icon-btn" data-close-modal="editModal" aria-label="关闭">✕</button>
+      </div>
+      <div id="editModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-wrap">
+      <button class="lightbox-close" data-close-modal="lightboxModal" aria-label="关闭">✕</button>
+      <img id="lightboxImg" src="" alt="票据原图" />
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

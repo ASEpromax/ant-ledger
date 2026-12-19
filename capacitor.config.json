@@ -1,0 +1,13 @@
+{
+  "appId": "com.antledger.app",
+  "appName": "蚁巢工坊记账",
+  "webDir": "static",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#F6F4EF"
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

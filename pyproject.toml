@@ -1,0 +1,20 @@
+[project]
+name = "ant-ledger"
+version = "0.1.0"
+description = "自制蚁巢轻量化 AI 记账与经营分析软件（电脑+手机局域网双端可用）"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "httpx>=0.28.0",
+    "pillow>=11.0.0",
+    "rapidocr-onnxruntime>=1.4.0",
+    "segno>=1.6.1",
+    "pydantic>=2.9.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]

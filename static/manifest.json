@@ -1,0 +1,17 @@
+{
+  "name": "蚁巢工坊记账",
+  "short_name": "蚁巢记账",
+  "description": "自制蚁巢 AI 拍图记账与经营分析助手",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#C65529",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
